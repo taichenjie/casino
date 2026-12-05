@@ -2,7 +2,7 @@
 
 # Casino
 
-A play-money casino site in Next.js 16 (App Router, cacheComponents, Turbopack), React 19, Tailwind 4 and Motion. It started inside the Pixiq repo (`taichenjie/playground`) and moved here in December 2026. The lobby is `/`, and each table has its own route: `/blackjack`, `/poker`, `/roulette`, `/baccarat`, `/craps` and `/card-counting`. The table list lives in `src/features/casino/games.ts`, and the site name in `src/config/site.ts`.
+A play-money casino site in Next.js 16 (App Router, static export, Turbopack), React 19, Tailwind 4 and Motion. It is live at https://casino.piece-room.workers.dev (Cloudflare, free). The lobby is `/`, and each table has its own route: `/blackjack`, `/poker`, `/roulette`, `/baccarat`, `/craps` and `/card-counting`. The table list lives in `src/features/casino/games.ts`, and the site name in `src/config/site.ts`.
 
 ## Standing rules
 
