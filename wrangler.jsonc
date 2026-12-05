@@ -1,0 +1,11 @@
+// Cloudflare deploy settings. The site is plain static files (npm run build writes them to out/),
+// served by Cloudflare's free static hosting. Cloudflare runs `npm run build` then `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "casino",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

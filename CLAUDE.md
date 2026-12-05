@@ -12,7 +12,7 @@ A play-money casino site in Next.js 16 (App Router, cacheComponents, Turbopack),
 - **Credentials:** keys go in `.env.local` (git-ignored). Never handle or type in secrets.
 - **Approval at milestones.** Plan bigger features first, and build only after the user agrees.
 - **Git:** commit, merge or push only when the user asks. End commit messages with the Co-Authored-By line.
-- **Going live:** nothing is deployed without the user's explicit yes.
+- **Going live:** the site deploys to Cloudflare on every push to `main`, so pushing to `main` needs the user's explicit yes.
 
 ## Working conventions
 

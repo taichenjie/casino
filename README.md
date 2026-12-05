@@ -14,6 +14,10 @@ Tables: Blackjack, Texas Hold’em (against bots), Roulette, Baccarat, Craps and
 
 Needs Node 20.9 or newer.
 
+## Deploying
+
+The site is plain static files: `npm run build` writes them to `out/`. Cloudflare serves them for free (settings in `wrangler.jsonc`). Cloudflare is connected to this repo, so every push to `main` builds (`npm run build`) and deploys (`npx wrangler deploy`) by itself. To try the deployed version locally: `npm run build && npx wrangler dev`.
+
 ## Structure
 
 - `src/app/` routes: the lobby at `/`, one folder per table.
