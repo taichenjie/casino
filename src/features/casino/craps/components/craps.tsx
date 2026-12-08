@@ -851,7 +851,7 @@ function RulesPanel() {
       </table>
       <p className="text-xs text-ink-soft">
         Winnings are paid in whole chips, rounded down — bet Place 6/8 in multiples of 6 and Place 5/9 or 4/10 in multiples
-        of 5 to be paid in full. Standard Las Vegas rules with 3-4-5x odds. Virtual chips only.
+        of 5 to be paid in full. Standard rules with 3-4-5x odds. Virtual chips only.
       </p>
     </div>
   );

@@ -627,7 +627,7 @@ function RulesPanel() {
         </tbody>
       </table>
       <p className="text-xs text-ink-soft">
-        RWS Commission Baccarat with Super Six rules, 8 decks. Commission is {COMMISSION * 100}% of a winning Banker bet.
+        Commission baccarat with Super Six, 8 decks. Commission is {COMMISSION * 100}% of a winning Banker bet.
         Virtual chips only.
       </p>
     </div>

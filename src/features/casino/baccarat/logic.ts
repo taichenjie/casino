@@ -1,7 +1,6 @@
 /*
- * Commission Baccarat with Super Six, following the GRA-approved
- * "Commission Baccarat with Super Six (RWS)" game rules, Version 4
- * (w.e.f. 16 September 2019). Pure rules: no browser APIs.
+ * Commission Baccarat with Super Six, on standard commission rules
+ * (8 decks, standard third-card table). Pure rules: no browser APIs.
  *
  *   Player 1 to 1 · Banker 0.95 to 1 (5% commission) · Tie 8 to 1
  *   Player Pair / Banker Pair 11 to 1 · Super Six 15 to 1
