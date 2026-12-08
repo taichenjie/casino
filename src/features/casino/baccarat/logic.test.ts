@@ -15,7 +15,7 @@ describe("card values", () => {
 });
 
 describe("Table of Play", () => {
-  it("matches the RWS banker drawing table", () => {
+  it("matches the standard banker drawing table", () => {
     const table: Record<number, number[]> = {
       3: [0, 1, 2, 3, 4, 5, 6, 7, 9],
       4: [2, 3, 4, 5, 6, 7],
@@ -74,7 +74,7 @@ describe("Table of Play", () => {
 });
 
 describe("settlement", () => {
-  it("pays the RWS table and pushes main bets on a tie", () => {
+  it("pays the standard table and pushes main bets on a tie", () => {
     const tie = playCoup(cards("2♠ 3♥ 3♦ K♣ 4♠ 6♥")).round;
     const s = settleBets({ player: 10, banker: 20, tie: 5 }, tie);
     assert.deepEqual(s.byBet, { player: 10, banker: 20, tie: 45 });

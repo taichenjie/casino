@@ -36,7 +36,7 @@ import {
   type Outcome,
   type SideBets,
 } from "../logic.ts";
-import { RWS } from "../rules.ts";
+import { STANDARD } from "../rules.ts";
 import {
   EMPTY_SKILL,
   MILESTONES,
@@ -52,7 +52,7 @@ import { bestAction, chartRowFor, insuranceEV, type Action } from "../strategy.t
 import { ChartDrawer, type ChartFocus } from "./chart-drawer";
 import { RulesDrawer } from "./rules-drawer";
 
-const rules = RWS;
+const rules = STANDARD;
 const SKILL_KEY = "pg:blackjack:v2:skill";
 const PREFS_KEY = "pg:blackjack:v2:prefs";
 

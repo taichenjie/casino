@@ -523,7 +523,7 @@ function RulesPanel() {
       <section>
         <h3 className="font-display text-sm">How it works</h3>
         <ul className="mt-1.5 list-disc space-y-1 pl-5">
-          <li>European wheel: numbers 1–36 plus a single green 0.</li>
+          <li>Single-zero wheel: numbers 1–36 plus a single green 0.</li>
           <li>Place chips, then spin. Once the ball is spinning, no more bets.</li>
           <li>Winning bets are paid at the odds below and you keep the stake. Everything else is lost.</li>
           <li>When 0 comes up, every outside bet loses — that single pocket is the house’s {(HOUSE_EDGE * 100).toFixed(2)}% edge.</li>

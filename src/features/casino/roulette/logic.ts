@@ -1,5 +1,5 @@
 /*
- * European single-zero roulette. Pure rules: wheel, bets, payouts, limits.
+ * Single-zero roulette. Pure rules: wheel, bets, payouts, limits.
  *
  * A bet is identified by a key. Inside bets use their numbers ("17",
  * "17-20", "0-1-2-3"); outside bets use a name ("red", "dozen1"). Every bet
@@ -10,7 +10,7 @@
 
 import type { League } from "../economy.ts";
 
-/** Pocket order clockwise around a European wheel, starting at zero. */
+/** Pocket order clockwise around a single-zero wheel, starting at zero. */
 export const WHEEL = [
   0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7,
   28, 12, 35, 3, 26,

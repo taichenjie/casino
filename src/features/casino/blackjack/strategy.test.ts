@@ -1,30 +1,30 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { RWS } from "./rules.ts";
+import { STANDARD } from "./rules.ts";
 import { bestAction, buildChart, dealerDistribution, insuranceEV, type Action } from "./strategy.ts";
 
 const best = (cards: number[], up: number, opts: Partial<{ d: boolean; p: boolean; r: boolean }> = {}): Action =>
   bestAction(
     { cards, dealerUp: up, canDouble: opts.d ?? true, canSplit: opts.p ?? cards[0] === cards[1], canSurrender: opts.r ?? true },
-    RWS,
+    STANDARD,
   ).action;
 
 describe("dealer model", () => {
   it("sums to 1 for every up-card", () => {
     for (let up = 1; up <= 10; up++) {
-      const total = dealerDistribution(up, RWS).reduce((a, b) => a + b, 0);
+      const total = dealerDistribution(up, STANDARD).reduce((a, b) => a + b, 0);
       assert.ok(Math.abs(total - 1) < 1e-9, `up ${up}`);
     }
   });
 
   it("busts most often showing a 5 or 6", () => {
-    const bust = (up: number) => dealerDistribution(up, RWS)[5];
+    const bust = (up: number) => dealerDistribution(up, STANDARD)[5];
     assert.ok(bust(6) > 0.4 && bust(5) > 0.4);
     assert.ok(bust(10) < 0.25);
   });
 });
 
-describe("basic strategy for RWS rules", () => {
+describe("basic strategy for the standard rules", () => {
   it("matches well-known hard-total plays", () => {
     assert.equal(best([10, 2], 2), "hit");
     assert.equal(best([10, 2], 4), "stand");
@@ -61,17 +61,17 @@ describe("basic strategy for RWS rules", () => {
     assert.equal(best([5, 5], 6), "double");
   });
 
-  it("never stands below 12 (RWS rule 3.19)", () => {
-    const v = bestAction({ cards: [4, 7], dealerUp: 6, canDouble: false, canSplit: false, canSurrender: false }, RWS).values;
+  it("never stands below 12 (must-hit rule)", () => {
+    const v = bestAction({ cards: [4, 7], dealerUp: 6, canDouble: false, canSplit: false, canSurrender: false }, STANDARD).values;
     assert.equal(v.stand, undefined);
   });
 
   it("rejects insurance and even money", () => {
-    assert.ok(insuranceEV(RWS) < 0);
+    assert.ok(insuranceEV(STANDARD) < 0);
   });
 
   it("builds a full chart", () => {
-    const chart = buildChart(RWS);
+    const chart = buildChart(STANDARD);
     assert.deepEqual(chart.map((t) => t.rows.length), [10, 8, 10]);
     assert.ok(chart.every((t) => t.rows.every((r) => r.cells.length === 10)));
   });

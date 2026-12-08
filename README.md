@@ -27,9 +27,11 @@ The site is plain static files: `npm run build` writes them to `out/`. Cloudflar
 
 The site name is a placeholder in `src/config/site.ts`.
 
-## Blackjack rules source
+## Blackjack rules
 
-The blackjack table implements **"Blackjack (RWS) Game Rules, Version 5"** (effective 11 June 2019), approved by Singapore's Gambling Regulatory Authority and published at gra.gov.sg → Game Rules for Casinos (RWS) → Blackjack and Pontoon Games. Rules live in `src/features/casino/blackjack/rules.ts` as data so other houses (e.g. Resorts World Genting) can be added once their rules are confirmed. Basic strategy is **computed** from those rules in `strategy.ts` (infinite-deck model, no re-split modelling), not copied from a chart.
+The blackjack table uses a common six-deck, no-hole-card rule set: dealer stands on all 17s, blackjack pays 3:2, surrender for half except against an Ace, split to four hands, double after split, and only the original bet is lost to a dealer blackjack. Rules live in `src/features/casino/blackjack/rules.ts` as data so other variants can be added later. Basic strategy is **computed** from those rules in `strategy.ts` (infinite-deck model, no re-split modelling), not copied from a chart.
+
+Site copy describes rules in general terms only: no casino, operator or country names.
 
 ## Texas Hold'em
 

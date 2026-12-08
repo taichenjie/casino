@@ -1,9 +1,9 @@
 /*
- * Blackjack round, following the RWS rules in rules.ts. Pure state machine:
+ * Blackjack round, following the house rules in rules.ts. Pure state machine:
  * every action returns a new state. Chips are tracked as stakes on the table
  * and `returned` (what goes back to the player at settlement).
  *
- * Deal order (rule 3.11): player, dealer (face up), player. No hole card —
+ * Deal order: player, dealer (face up), player. No hole card —
  * the dealer's second card is drawn after all players have acted.
  */
 import { createShoe, type Card } from "../cards.ts";
@@ -107,7 +107,7 @@ export function deal(state: GameState, bet: number, side: SideBets, rules: Rules
 
   const hand: Hand = { cards: [c1, c2], bet, doubled: false, fromSplit: false, done: false, surrendered: false, evenMoney: false };
 
-  // Side bets settle immediately (rule 3.13). Aces count 1; blackjack counts as under 13.
+  // Side bets settle immediately. Aces count 1; blackjack counts as under 13.
   const pairWin = c1.rank === c2.rank;
   const raw = cardValue(c1) + cardValue(c2);
   const sideReturns = {
@@ -122,7 +122,7 @@ export function deal(state: GameState, bet: number, side: SideBets, rules: Rules
   return afterInitial(s, rules);
 }
 
-/** After any insurance decision: pay naturals immediately when the dealer can't have blackjack (rule 3.15). */
+/** After any insurance decision: pay naturals immediately when the dealer can't have blackjack. */
 function afterInitial(s: GameState, rules: Rules): GameState {
   const hand = s.hands[0];
   if (isBlackjack(hand)) {
@@ -158,7 +158,7 @@ function replace(s: GameState, hand: Hand): GameState {
 function advance(s: GameState, rules: Rules): GameState {
   const next = s.hands.findIndex((h) => !h.done);
   if (next !== -1) {
-    // A split hand waiting for its second card gets it now (rule 3.21.2).
+    // A split hand waiting for its second card gets it now.
     let state = { ...s, active: next };
     const h = state.hands[next];
     if (h.cards.length === 1) {

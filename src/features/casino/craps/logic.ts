@@ -1,7 +1,7 @@
 /*
  * Craps. Pure rules: bets, what each roll does to them, payouts, limits.
  *
- * Standard Las Vegas rules with 3-4-5x odds:
+ * Standard rules with 3-4-5x odds:
  * - Pass / Come win on 7 or 11 straight out, lose on 2, 3, 12; any other
  *   number becomes their point, which then has to repeat before a 7.
  * - Don't Pass / Don't Come are the reverse, with 12 a push ("bar 12").

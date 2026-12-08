@@ -8,6 +8,7 @@ A play-money casino site in Next.js 16 (App Router, static export, Turbopack), R
 
 - **Virtual chips only.** No real money, no deposits, no withdrawals, no prizes and no cash value. Ever.
 - **Original games only.** Classic table games and familiar mechanics are fine. Never copy a specific casino's or game's name, branding, art or look.
+- **No casino or country names.** Describe rules in general terms (e.g. "single-zero wheel", "dealer stands on all 17s"), never as a named casino's, operator's or country's rules.
 - **No backend until it's needed.** Everything runs in the browser; the bankroll lives in localStorage.
 - **Credentials:** keys go in `.env.local` (git-ignored). Never handle or type in secrets.
 - **Approval at milestones.** Plan bigger features first, and build only after the user agrees.
